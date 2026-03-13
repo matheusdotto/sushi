@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite – Rodízio Sushi</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #fff;
+
+      /* 🔄 NOVO FUNDO */
+      background-image: url("https://d267qvt8mf7rfa.cloudfront.net/restaurant/186/mainImage.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: -1;
+    }
+
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(15, 15, 15, 0.92);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .address {
+      font-size: 0.9rem;
+      color: #ddd;
+      margin-bottom: 16px;
+    }
+
+    .info {
+      font-size: 0.9rem;
+      margin-top: 12px;
+      color: #ccc;
+    }
+
+    .buttons-wrapper {
+      margin-top: 22px;
+      position: relative;
+      height: 90px;
+      overflow: hidden;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #27ae60;
+      color: #fff;
+      left: 10%;
+      bottom: 0;
+    }
+
+    #noBtn {
+      background: #e74c3c;
+      color: #fff;
+      right: 10%;
+      bottom: 0;
+      width: auto;
+      height: auto;
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      text-align: center;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Convite</h1>
+    <h1>Missão: Dar prejuízo em um rodízio</h1>
+
+    <p>
+      Alessandra, você está convocada para fechar as portas desse estabelecimento.
+      <br><br>
+      Quando? Domingo<strong> 22/03</strong>.
+    </p>
+
+    <p class="address">
+      📍 <strong>Natory Sushi</strong><br>
+      São Paulo - SP<br>
+      Av. Melchert 808, São Paulo, SP, 03508-000
+    </p>
+    
+    <div class="info"><strong>Só quem se arrisca vive o extraordinário</strong></div>
+    <div class="info"><strong>Período:</strong> Saída as 19:30  volta pretendida, só deus sabe.</div>
+    <div class="info"><strong>Vantagens:</strong></div>
+        <div class="info">  - Muita risada</div>
+        <div class="info">  - Muita comida</div>
+        <div class="info">  - Anda de motoca pelas ruas de SP</div>
+        <div class="info">  - Sair comigo kkkk</div>
+        <div class="info">  - F2P</div>
+
+        <div class="info"><strong>Desvantagens:</strong></div>
+            <div class="info">  - Não tem</div>
+        <div class="info"><strong>Preocupações:</strong></div>
+            <div class="info">  - Nenhuma</div>
+
+
+    
+
+    <div class="buttons-wrapper" id="buttonsWrapper">
+      <button id="yesBtn"
+              type="button"
+              onclick="sendWhatsApp()"
+              ontouchstart="sendWhatsApp()">
+        Bora carai.
+      </button>
+
+      <button id="noBtn"
+              type="button"
+              onclick="moveNoButton(); return false;"
+              ontouchstart="moveNoButton(); return false;">
+        Não 😅
+      </button>
+    </div>
+
+    <div class="hint">
+      *Não existe não, nem tenta 😜
+    </div>
+  </div>
+
+  <script>
+    // Botão "Não" foge
+    function moveNoButton() {
+      var wrapper = document.getElementById("buttonsWrapper");
+      var btn = document.getElementById("noBtn");
+
+      var maxX = wrapper.clientWidth - btn.offsetWidth;
+      var maxY = wrapper.clientHeight - btn.offsetHeight;
+
+      if (maxX < 0) maxX = 0;
+      if (maxY < 0) maxY = 0;
+
+      var x = Math.random() * maxX;
+      var y = Math.random() * maxY;
+
+      btn.style.left = x + "px";
+      btn.style.top  = y + "px";
+      btn.style.right = "auto";
+      btn.style.bottom = "auto";
+    }
+
+    // Botão "Sim" → WhatsApp
+    function sendWhatsApp() {
+      var msg =
+"Olá! Confirmo presença no rolê que vai ser muito bom, obrigada pelo convite. 😄\n\n";
+
+      var url = "https://wa.me/5551989598863?text=" + encodeURIComponent(msg);
+
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>
